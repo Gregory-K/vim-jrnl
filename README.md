@@ -35,8 +35,7 @@ Then, install the plugin:
 
 ### Manual Installation
 
-Clone this repository into  
-`.vim` / `~/.config/vim` / `~/vimfiles` _(windows)_ directory:
+Clone this repository into the `pack/vendor/start` directory of `~/.config/vim`, `~/.vim`, or `~/vimfiles` _(windows)_:
 
 ```sh
 mkdir -p ~/.config/vim/pack/vendor/start/vim-jrnl
@@ -52,6 +51,30 @@ Simply open a `.jrnl` file in Vim or Neovim, and the syntax highlighting will be
 ```sh
 vim my-journal.jrnl
 ```
+
+### Other journal files
+
+Only `*.jrnl` files are detected by default.  
+To highlight journals with another name or extension, list them in `vimrc`:
+
+```vim
+call jrnl#journal_files('~/journal.txt', '~/my notes/*.txt')
+```
+
+`~`, environment variables and wildcards are supported.  
+Use a single call with all the files.
+
+With vim-plug, place the call after `plug#end()`.
+
+### Tag symbols
+
+Tags start with `@` by default. To use other symbols, set them in `vimrc`:
+
+```vim
+let g:jrnl_tagsymbols = ['@', '#']
+```
+
+The symbols are literal text, so special characters need no escaping.
 
 ### jrnl set-up tip!
 
@@ -69,13 +92,16 @@ function! JrnlSettings()
     set viminfo= noswapfile noundofile nobackup nowritebackup noshelltemp history=0 nomodeline secure
 endfunction
 command! JrnlSettings call JrnlSettings()
+autocmd BufReadPre *.jrnl setlocal nomodeline
 ```
+
+`JrnlSettings` runs after the file is loaded, which is too late to stop its modelines. The `autocmd` turns them off before that.
 
 2. Then in `.jrnl_config`:
 
 ```json
 {
-  "editor": "vim -c JrnlSettings",
+  "editor": "vim -c JrnlSettings"
 }
 ```
 

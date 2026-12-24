@@ -4,12 +4,17 @@ if !exists('g:jrnl_tagsymbols')
     let g:jrnl_tagsymbols = ['@']
 endif
 
-syntax match jrnlDate '\d\{4\}-\d\{2\}-\d\{2\}'
-syntax match jrnlTime '\d\{2\}:\d\{2\}'
-syntax match jrnlTimeSec ':\d\{2\}'
-execute 'syntax match jrnlTag "\('. join(g:jrnl_tagsymbols, '\|') . '\)\(\w\|-\|+\|*\|#\|/\)\+"'
+syntax match jrnlDate '\d\@<!\d\{4\}-\d\{2\}-\d\{2\}\d\@!'
+syntax match jrnlTime '\d\@<!\d\{2\}:\d\{2\}\d\@!'
+syntax match jrnlTimeSec '\(\d\@<!\d\{2\}:\d\{2\}\)\@<=:\d\{2\}\d\@!'
+
+" The symbols are literal text. A tag starts a line or follows whitespace.
+let s:tagsymbols = map(copy(g:jrnl_tagsymbols), 'escape(v:val, ''\.*$^~["'')')
+execute 'syntax match jrnlTag "\S\@<!\('. join(s:tagsymbols, '\|') . '\)\(\w\|-\|+\|*\|#\|/\)\+"'
 
 highlight def link jrnlDate Keyword
 highlight def link jrnlTag Identifier
 highlight def link jrnlTime SpecialComment
 highlight def link jrnlTimeSec Comment
+
+let b:current_syntax = 'jrnl'
