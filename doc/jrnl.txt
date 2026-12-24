@@ -1,0 +1,97 @@
+*jrnl.txt*   A syntax plugin for the jrnl format, for Vim
+
+CONTENTS                                                       *jrnl-contents*
+
+   About..........................|jrnl-about|
+   Filetype.......................|jrnl-filetype|
+   Tag symbols....................|jrnl-tagsymbols|
+   Private editing................|jrnl-private|
+
+==============================================================================
+ABOUT                                                             *jrnl-about*
+
+> https://github.com/Gregory-K/vim-jrnl
+> Version: 0.1.261224-a
+
+*vim-jrnl* is a simple syntax plugin for [Vim](https://www.vim.org) and
+[Neovim](https://neovim.io), tailored for the [jrnl](https://jrnl.sh/) format.
+
+This plugin is a fork of
+[cmhamill/vim-jrnl](https://github.com/cmhamill/vim-jrnl).
+
+Provides:
+
+- Auto-detection for the '*.jrnl' file extension.
+
+- Syntax highlighting for dates, times and tags,
+  with the 'timeformat' 'YYYY-MM-DD HH:MM:SS'. The seconds are optional.
+
+==============================================================================
+FILETYPE                                                       *jrnl-filetype*
+
+Only '*.jrnl' files are detected by default.
+
+                                                        *jrnl#journal_files()*
+To highlight journals with another name or extension, list them in '.vimrc':
+
+```
+call jrnl#journal_files('~/journal.txt', '~/my notes/*.txt')
+```
+
+'~', environment variables and wildcards are supported.
+Use a single call with all the files, because each call replaces the list of
+the previous one.
+
+With vim-plug, place the call after `plug#end()`.
+
+==============================================================================
+TAG SYMBOLS                                                  *jrnl-tagsymbols*
+
+                                                           *g:jrnl_tagsymbols*
+Tags start with '@' by default. To use other symbols, set them in '.vimrc':
+
+```
+let g:jrnl_tagsymbols = ['@', '#']
+```
+
+The symbols are literal text, so special characters need no escaping.
+A tag has to start a line or follow whitespace.
+
+==============================================================================
+PRIVATE EDITING                                                 *jrnl-private*
+
+To make `jrnl --edit` open Vim with privacy leaky features disabled:
+
+1. Into '.vimrc'
+
+```
+" ~~ JRNL
+function! JrnlSettings()
+    set viminfo= noswapfile noundofile nobackup nowritebackup noshelltemp
+    set history=0 nomodeline secure
+    " start at the end of the file
+    normal! G
+endfunction
+command! JrnlSettings call JrnlSettings()
+autocmd BufReadPre *.jrnl setlocal nomodeline
+```
+
+`JrnlSettings` runs after the file is loaded, which is too late to stop its
+modelines. The `autocmd` turns them off before that.
+
+2. Then in 'jrnl.yaml':
+
+```
+editor: vim -c JrnlSettings
+```
+
+OR '.jrnl_config':
+
+```
+{
+  "editor": "vim -c JrnlSettings"
+}
+```
+
+==============================================================================
+vim:ft=help:et:ts=2:sw=2:sts=2:norl
