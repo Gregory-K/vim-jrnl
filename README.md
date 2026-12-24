@@ -2,11 +2,10 @@
 
 `vim-jrnl` is a simple syntax plugin for [Vim](https://www.vim.org) and [Neovim](https://neovim.io), tailored for the [jrnl](https://jrnl.sh/) format.
 
-This plugin is a fork of [cmhamill/vim-jrnl](https://github.com/cmhamill/vim-jrnl).
+This plugin is a fork of [cmhamill/vim-jrnl](https://github.com/cmhamill/vim-jrnl).  
+The `master_upstream` branch mirrors the original repository.
 
-The `master` branch mirrors the original repository (`cmhamill/vim-jrnl`), ensuring compatibility with upstream changes.
-
-**The `custom` branch, set as default, introduces:**
+**This fork provides:**
 
 - detect and autoload for the `*.jrnl` file extension,
 - detect and highlight the 'timeformat' `YYYY-MM-DD HH:MM:SS`
@@ -90,6 +89,8 @@ If you want `jrnl --edit` to open 'vim' with privacy leaky features disabled:
 " ~~ JRNL
 function! JrnlSettings()
     set viminfo= noswapfile noundofile nobackup nowritebackup noshelltemp history=0 nomodeline secure
+    " start at the end of the file
+    normal! G
 endfunction
 command! JrnlSettings call JrnlSettings()
 autocmd BufReadPre *.jrnl setlocal nomodeline
