@@ -1,3 +1,10 @@
+" Vim autoload file
+" Language: jrnl
+" Maintainer: Gregory.K
+" Credits: C. Morgan Hamill
+" Description: Sets the 'jrnl' filetype for the listed journal files.
+" Version: 0.1.261224-a
+
 if exists('g:loaded_jrnl') | finish | endif | let g:loaded_jrnl = 1
 
 " Vim itself expands '~', '$VAR' and wildcards in an autocmd pattern.

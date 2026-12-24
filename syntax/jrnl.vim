@@ -1,3 +1,11 @@
+" Vim syntax file
+" Language: jrnl
+" Maintainer: Gregory.K
+" Credits: C. Morgan Hamill
+" Filenames: *.jrnl
+" Description: Syntax highlighting for jrnl files.
+" Version: 0.1.261224-a
+
 if exists('b:current_syntax') | finish | endif
 
 if !exists('g:jrnl_tagsymbols')
